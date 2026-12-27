@@ -706,7 +706,8 @@
       else requestImmersive();
     });
     // 仅在手机端自动请求全屏；首次用户手势中调用，避免被浏览器拦截
-    if (window.matchMedia && window.matchMedia("(max-width: 640px)").matches) {
+    const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+    if (!standalone && window.matchMedia && window.matchMedia("(max-width: 640px)").matches) {
       const once = function () {
         requestImmersive();
         document.removeEventListener("pointerdown", once, true);
