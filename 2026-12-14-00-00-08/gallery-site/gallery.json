@@ -5,16 +5,6 @@
       "id": "story",
       "name": "高级",
       "sub": ""
-    },
-    {
-      "id": "daily",
-      "name": "朽叶千咲牛逼",
-      "sub": ""
-    },
-    {
-      "id": "song",
-      "name": "鸣潮牛逼",
-      "sub": ""
     }
   ],
   "cards": [
@@ -115,38 +105,6 @@
       "highlight": false
     },
     {
-      "id": "d01",
-      "category": "daily",
-      "title": "1111",
-      "image": "images/card-mxq2vu39.jpg",
-      "tag": "",
-      "highlight": false
-    },
-    {
-      "id": "d02",
-      "category": "daily",
-      "title": "111111",
-      "image": "images/card-mxq2w2fc.jpg",
-      "tag": "",
-      "highlight": false
-    },
-    {
-      "id": "m01",
-      "category": "song",
-      "title": "galgame",
-      "image": "images/card-mxq2xcjs.jpg",
-      "tag": "",
-      "highlight": false
-    },
-    {
-      "id": "m02",
-      "category": "song",
-      "title": "好大",
-      "image": "images/card-mxq2z5wd.jpg",
-      "tag": "",
-      "highlight": false
-    },
-    {
       "id": "cmxq2pzr5",
       "category": "story",
       "title": "还是众生相",
@@ -167,30 +125,6 @@
       "category": "story",
       "title": "众生相promax",
       "image": "images/card-mxq2rgqp.jpg",
-      "tag": "",
-      "highlight": false
-    },
-    {
-      "id": "cmxq2z709",
-      "category": "song",
-      "title": "卡提希娅线",
-      "image": "images/card-mxq307h0.jpg",
-      "tag": "",
-      "highlight": false
-    },
-    {
-      "id": "cmxq309bs",
-      "category": "song",
-      "title": "御姐牛逼",
-      "image": "images/card-mxq31jgv.jpg",
-      "tag": "",
-      "highlight": false
-    },
-    {
-      "id": "cmxq31ko8",
-      "category": "song",
-      "title": "百合牛逼",
-      "image": "images/card-mxq323a8.jpg",
       "tag": "",
       "highlight": false
     }
