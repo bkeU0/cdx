@@ -69,6 +69,12 @@
     }
     @media (max-width: 640px) { .emoji-bar { display: flex; } }
   </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1c4f7c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="images/icon-192.png" />
 </head>
 <body>
   <audio id="bgm" loop preload="auto">
@@ -127,7 +133,8 @@
       function enter() {
         if (entered) return;
         entered = true;
-        reqFullscreen();
+        const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+        if (!standalone) reqFullscreen();
         // 在用户点击手势中启动音乐，等音频真正起播（缓存已热）再跳转，
         // 并带上播放进度，让主页面加载后能立即无缝续播
         const go = function () {
@@ -207,5 +214,12 @@
     })();
   </script>
   <div class="emoji-bar" id="emoji-bar" role="button" tabindex="0" title="点击切换全屏沉浸">🤩🤩🤩🤩🤩</div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
