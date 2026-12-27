@@ -12,7 +12,7 @@
   };
 
   // 写回走服务端代理：前端不含任何 GitHub 令牌与密码明文/哈希
-  const WORKER_URL = "https://gallery-write-proxy.3150825721.workers.dev";
+  const WORKER_URL = "https://gallery-write-proxy.app.workbuddy.host/?sharecode=BZRZUO3VMR";
   let editPwd = "";
   let editUnlocked = false;
 
@@ -509,15 +509,24 @@
   // 所有写回请求经服务端代理，令牌与密码校验都在服务端完成
   async function workerCall(op, extra) {
     const url = WORKER_URL + (WORKER_URL.indexOf("?") >= 0 ? "&" : "?") + "t=" + Date.now();
-    let res;
-    try {
-      res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.assign({ op: op, pwd: editPwd }, extra || {}))
-      });
-    } catch (e) {
-      throw new Error("无法连接服务端代理，请检查网络或稍后重试");
+    const payload = JSON.stringify(Object.assign({ op: op, pwd: editPwd }, extra || {}));
+    const attempts = op === "put" ? 1 : 2;
+    let res = null;
+    for (let i = 0; i < attempts && !res; i++) {
+      const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+      try {
+        res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+          signal: ctrl ? ctrl.signal : undefined
+        });
+      } catch (e) {
+        if (timer) clearTimeout(timer);
+        if (i === attempts - 1) throw new Error("无法连接服务端代理，请检查网络或稍后重试");
+      }
+      if (timer) clearTimeout(timer);
     }
     const text = await res.text();
     let json = {};
