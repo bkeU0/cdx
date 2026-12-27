@@ -68,6 +68,12 @@
     .title { bottom: 66px; }
   }
 </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1c4f7c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="images/icon-192.png" />
 </head>
 <body>
 <canvas id="scene"></canvas>
@@ -613,7 +619,8 @@
         if (ex) { try { const p = ex.call(document); if (p && p.catch) p.catch(function () {}); } catch (err) {} }
       } else reqFullscreen();
     });
-    if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
+    const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    if (!standalone && window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
       const once = function () {
         reqFullscreen();
         document.removeEventListener('pointerdown', once, true);
@@ -625,5 +632,12 @@
   })();
 </script>
   <div class="emoji-bar" id="emoji-bar" role="button" tabindex="0" title="点击切换全屏沉浸">🤩🤩🤩🤩🤩</div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
