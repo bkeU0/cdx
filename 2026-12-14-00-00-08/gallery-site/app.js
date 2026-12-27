@@ -678,49 +678,8 @@
     });
   }
 
-  // 沉浸全屏：隐藏手机浏览器底部地址栏，底部由自绘的 🤩🤩🤩🤩🤩 接管
-  function requestImmersive() {
-    const root = document.documentElement;
-    if (document.fullscreenElement || document.webkitFullscreenElement) return;
-    const req = root.requestFullscreen || root.webkitRequestFullscreen || root.msRequestFullscreen;
-    if (!req) return;
-    try {
-      const p = req.call(root);
-      if (p && typeof p.catch === "function") p.catch(function () {});
-    } catch (e) {}
-  }
-  function exitImmersive() {
-    const exit = document.exitFullscreen || document.webkitExitFullscreen;
-    if (!exit) return;
-    try {
-      const p = exit.call(document);
-      if (p && typeof p.catch === "function") p.catch(function () {});
-    } catch (e) {}
-  }
-  function setupImmersive() {
-    const bar = el("emoji-bar");
-    if (!bar) return;
-    bar.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (document.fullscreenElement || document.webkitFullscreenElement) exitImmersive();
-      else requestImmersive();
-    });
-    // 仅在手机端自动请求全屏；首次用户手势中调用，避免被浏览器拦截
-    const standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-    if (!standalone && window.matchMedia && window.matchMedia("(max-width: 640px)").matches) {
-      const once = function () {
-        requestImmersive();
-        document.removeEventListener("pointerdown", once, true);
-        document.removeEventListener("click", once, true);
-      };
-      document.addEventListener("pointerdown", once, true);
-      document.addEventListener("click", once, true);
-    }
-  }
-
   function attachEvents() {
     setupBgm();
-    setupImmersive();
     el("btn-edit").addEventListener("click", toggleEdit);
     el("btn-exit").addEventListener("click", function () { if (editing) toggleEdit(); });
     el("btn-save").addEventListener("click", saveAll);
